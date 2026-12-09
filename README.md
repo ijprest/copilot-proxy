@@ -170,8 +170,9 @@ COPILOT_PROXY_GITHUB_TOKEN=gho_xxx copilot-proxy
 3. **Forwarding** — each incoming request is proxied to
    `api.githubcopilot.com` with `Authorization: Bearer <copilot-token>` plus the
    editor/integration headers Copilot expects. A leading `/v1` path segment is
-   stripped so OpenAI-style clients work unchanged, and the `model` field is
-   translated to its Copilot equivalent (see [Model translation](#model-translation)).
+   stripped so OpenAI-style clients work unchanged, except that Anthropic
+   `/v1/messages` paths retain the prefix. The `model` field is translated to
+   its Copilot equivalent (see [Model translation](#model-translation)).
 
 ## Endpoints
 

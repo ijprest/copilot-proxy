@@ -433,10 +433,12 @@ func rewriteModelBody(body []byte) (out []byte, from, to string, changed bool) {
 	return rewritten, name, mapped, true
 }
 
-// normalizePath maps OpenAI-style paths onto the Copilot API. The Copilot API
-// serves endpoints without a "/v1" prefix (e.g. /chat/completions), so a
-// leading "/v1" from OpenAI clients is stripped.
+// normalizePath maps OpenAI-style paths onto the Copilot API. Anthropic
+// messages paths retain their "/v1" prefix; other paths have it stripped.
 func normalizePath(p string) string {
+	if p == "/v1/messages" || strings.HasPrefix(p, "/v1/messages/") {
+		return p
+	}
 	if p == "/v1" {
 		return "/"
 	}

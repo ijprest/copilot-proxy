@@ -18,6 +18,8 @@ func TestNormalizePath(t *testing.T) {
 	cases := map[string]string{
 		"/v1/chat/completions": "/chat/completions",
 		"/chat/completions":    "/chat/completions",
+		"/v1/messages":         "/v1/messages",
+		"/v1/messages/batches": "/v1/messages/batches",
 		"/v1":                  "/",
 		"/v1/models":           "/models",
 		"/models":              "/models",
@@ -190,6 +192,18 @@ func TestMaybeTranslateModelRewritesRequest(t *testing.T) {
 	}
 	if req.ContentLength != int64(len(got)) {
 		t.Errorf("ContentLength = %d, want %d", req.ContentLength, len(got))
+	}
+}
+
+func TestMaybeTranslateModelRewritesMessagesRequest(t *testing.T) {
+	srv := New(managerWithToken(t, "tok", true), log.New(io.Discard, "", 0), log.New(io.Discard, "", 0), false, nil)
+
+	req := httptest.NewRequest(http.MethodPost, "/v1/messages", strings.NewReader(`{"model":"claude-opus-4-8"}`))
+	srv.maybeTranslateModel(req)
+
+	got, _ := io.ReadAll(req.Body)
+	if !bytes.Contains(got, []byte(`"claude-opus-4.8"`)) {
+		t.Errorf("body = %s, model name was not translated", got)
 	}
 }
 
