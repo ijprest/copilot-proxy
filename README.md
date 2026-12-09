@@ -134,6 +134,7 @@ equivalent before forwarding. The mapping is hardcoded:
 
 | Client model        | Copilot model       |
 | ------------------- | ------------------- |
+| `claude-opus-5-5`   | `claude-opus-5.5`   |
 | `claude-opus-4-8`   | `claude-opus-4.8`   |
 | `claude-opus-4-7`   | `claude-opus-4.7`   |
 | `claude-opus-4-6`   | `claude-opus-4.6`   |

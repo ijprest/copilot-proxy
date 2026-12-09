@@ -10,6 +10,7 @@ package models
 // Copilot supported-models list. Models with no minor version (such as
 // "claude-sonnet-5") are identical on both sides and need no entry.
 var translations = map[string]string{
+	"claude-opus-5-5":   "claude-opus-5.5",
 	"claude-opus-4-8":   "claude-opus-4.8",
 	"claude-opus-4-7":   "claude-opus-4.7",
 	"claude-opus-4-6":   "claude-opus-4.6",

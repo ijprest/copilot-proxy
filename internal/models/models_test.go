@@ -8,6 +8,7 @@ func TestTranslate(t *testing.T) {
 		want       string
 		wantMapped bool
 	}{
+		{"claude-opus-5-5", "claude-opus-5.5", true},
 		{"claude-opus-4-8", "claude-opus-4.8", true},
 		{"claude-opus-4-5", "claude-opus-4.5", true},
 		{"claude-haiku-4-5", "claude-haiku-4.5", true},
